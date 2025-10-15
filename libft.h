@@ -19,6 +19,7 @@
 # include <fcntl.h>
 # include <stdlib.h>
 # include <stdarg.h>
+# include <stdint.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1
@@ -86,6 +87,7 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
 size_t	ft_nbrlen(int nbr);
 char	*ft_itoa_base(int n, char *base);
 char	*ft_itoa_base_unsigned(unsigned long long n, char *base);
+char	*ft_itoa_base_unsigned32(uint32_t n, char *base);
 
 //ft_get_next_line
 void	*ft_gnl_memset(void *s, int c, size_t n);
