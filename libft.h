@@ -88,6 +88,7 @@ size_t	ft_nbrlen(int nbr);
 char	*ft_itoa_base(int n, char *base);
 char	*ft_itoa_base_unsigned(unsigned long long n, char *base);
 char	*ft_itoa_base_unsigned32(uint32_t n, char *base, int minimal_len);
+char	*ft_itoa_base_unsigned8(uint8_t n, char *base, int minimal_len);
 
 //ft_get_next_line
 void	*ft_gnl_memset(void *s, int c, size_t n);
