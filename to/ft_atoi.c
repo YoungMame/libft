@@ -44,3 +44,48 @@ int	ft_atoi(const char *nptr)
 	}
 	return (number * sign);
 }
+
+static int	get_base_index(const char c, const char *base)
+{
+	int			i;
+
+	i = 0;
+	while (base[i])
+	{
+		if (base[i] == c)
+			return (i);
+		i++;
+	}
+	return (-1);
+}
+
+uint64_t	ft_atoi_base64(const char *nptr, const char *base)
+{
+	int	i;
+	int	sign;
+	uint64_t	number;
+	int	base_index = 0;
+
+	i = 0;
+	sign = 1;
+	number = 0;
+	while (ft_ispace(nptr[i]))
+		i++;
+	if (nptr[i] == '-' || nptr[i] == '+')
+	{
+		if (nptr[i] == '-')
+			sign = -1;
+		i++;
+	}
+	while (nptr[i] && base_index != -1)
+	{
+		base_index = get_base_index(nptr[i], base);
+		if (base_index == -1)
+			break ;
+		number = number * (uint64_t)ft_strlen(base) + (uint64_t)base_index;
+		i++;
+	}
+	return (number * (uint64_t)sign);
+}
+
+
