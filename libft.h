@@ -87,6 +87,7 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
 size_t	ft_nbrlen(int nbr);
 char	*ft_itoa_base(int n, char *base);
 char	*ft_itoa_base_unsigned(unsigned long long n, char *base);
+char	*ft_itoa_base_unsigned64(uint64_t n, char *base, int minimal_len);
 char	*ft_itoa_base_unsigned32(uint32_t n, char *base, int minimal_len);
 char	*ft_itoa_base_unsigned8(uint8_t n, char *base, int minimal_len);
 
