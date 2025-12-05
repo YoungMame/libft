@@ -109,6 +109,40 @@ char	*ft_itoa_base_unsigned(unsigned long long n, char *base)
 	return (str);
 }
 
+char	*ft_itoa_base_unsigned64(uint64_t n, char *base, int minimal_len)
+{
+	int				base_l;
+	int				digits_count;
+	char			*str;
+	int				i;
+	int			    final_width;
+
+
+	if (!ft_check_base(base))
+		return ("\0");
+	base_l = ft_strlen(base);
+	digits_count = ft_get_digits_count(n, base_l);
+	final_width = (digits_count > minimal_len) ? digits_count : minimal_len;
+	i = final_width;
+	str = malloc(sizeof(char) * (final_width + 1));
+	if (str == NULL)
+		return (NULL);
+	str[final_width] = '\0';
+	while (i > 0 && (n > 0 || (i > (final_width - digits_count))))
+	{
+		--i;
+		str[i] = base[n % base_l];
+		n /= base_l;
+	}
+
+	while (i > 0)
+	{
+		--i;
+		str[i] = base[0];
+	}
+	return (str);
+}
+
 char	*ft_itoa_base_unsigned32(uint32_t n, char *base, int minimal_len)
 {
 	int				base_l;
